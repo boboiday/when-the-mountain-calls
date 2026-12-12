@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nine Regions, One Way Back — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #10181f; color: #f3ead8; font-family: "DejaVu Sans Mono", ui-monospace, monospace; overflow: hidden; }
+  #app { width: 1280px; height: 720px; display: flex; flex-direction: column; }
+  header { height: 46px; display: flex; align-items: center; gap: 22px; padding: 0 18px; background: #18242e; border-bottom: 3px solid #f2b33d; }
+  .title { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #ffd94d; }
+  .region { font-size: 23px; font-weight: 700; color: #7fd4e6; }
+  .phase { margin-left: auto; font-size: 20px; font-weight: 700; color: #6ee7a0; }
+  .phase.return { color: #ff9a5c; }
+  main { flex: 1; display: flex; min-height: 0; }
+  .mapwrap { position: relative; width: 648px; padding: 8px 10px; background: #0c1218; }
+  #map { font-size: 22px; line-height: 22.5px; letter-spacing: 1.5px; font-weight: 700; }
+  #map .player { background: #f2b33d; color: #10181f !important; border-radius: 3px; }
+  #map .danger { background: #5a1610; }
+  #map .glow { text-shadow: 0 0 6px currentColor; }
+  .banner { position: absolute; top: 10px; left: 12px; right: 12px; z-index: 3; text-align: center;
+            background: #f2b33d; color: #10181f; font-size: 20px; font-weight: 800; padding: 7px; border-radius: 6px; }
+  aside { flex: 1; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; background: #141f28; }
+  .panel { background: #1c2a36; border: 1px solid #33475a; border-radius: 8px; padding: 6px 12px; }
+  .panel h3 { font-size: 15px; letter-spacing: 2px; color: #f2b33d; margin-bottom: 3px; }
+  .panel p { font-size: 16px; line-height: 1.25; }
+  .panel .big { font-size: 23px; font-weight: 800; color: #ffd94d; }
+  .clue { border-color: #2e7d6b; } .clue p { color: #b9f0dd; font-weight: 700; }
+  .changed { border-color: #e05a4e; } .changed p { font-size: 14.5px; line-height: 1.2; }
+  .swap { border-color: #6ee7a0; } .swap p { font-size: 15px; line-height: 1.2; }
+  .slot { display: flex; justify-content: space-between; font-size: 16px; padding: 1px 0; color: #7d93a5; }
+  .slot.full { color: #f3ead8; } .slot.full b { color: #6ee7a0; } .slot span { color: #a9bfce; font-size: 15px; }
+  .vit { font-size: 18px; } .vit b { color: #ffd94d; font-size: 21px; }
+  .minimap { display: grid; grid-template-columns: repeat(3, 46px); gap: 4px; }
+  .minimap .cell { text-align: center; font-size: 15px; font-weight: 700; padding: 1px 0; background: #10181f; color: #54687a; border-radius: 5px; border: 1px solid #33475a; }
+  .minimap .seen { color: #cfe0ea; } .minimap .here { background: #f2b33d; color: #10181f; } .minimap .quest { color: #ffd94d; border-color: #f2b33d; }
+  .mini { font-size: 13px; color: #7d93a5; margin-top: 3px; }
+  .maplegend { display: flex; gap: 18px; } .maplegend .legend { flex: 1; }
+  .legend p { font-size: 14.5px; color: #a9bfce; } .legend b { color: #ffd94d; }
+  footer { height: 150px; padding: 7px 14px; background: #18242e; border-top: 3px solid #f2b33d; }
+  .intent { font-size: 20px; font-weight: 800; color: #ff8a75; margin-bottom: 5px; }
+  .intent.calm { color: #a9bfce; font-weight: 700; }
+  .choices { display: flex; gap: 10px; }
+  .choice { flex: 1; background: #243646; border: 2px solid #f2b33d; border-radius: 8px; padding: 6px 10px; }
+  .choice b { display: block; font-size: 18px; color: #ffd94d; line-height: 1.15; }
+  .choice span { display: block; font-size: 15px; color: #d7e5ee; line-height: 1.2; margin-top: 2px; }
+  .log { font-size: 15px; color: #b9f0dd; margin-top: 5px; white-space: nowrap; overflow: hidden; }
+  .credit { font-size: 12px; color: #7d93a5; margin-top: 2px; }
+  .overlay { position: absolute; inset: 60px 40px auto 40px; z-index: 5; background: rgba(12,18,24,.96);
+             border: 3px solid #f2b33d; border-radius: 12px; padding: 22px 26px; }
+  .overlay h2 { font-size: 34px; color: #ffd94d; margin-bottom: 10px; }
+  .overlay p { font-size: 19px; line-height: 1.4; margin-bottom: 8px; }
+  .overlay .cause { color: #ff8a75; font-weight: 700; }
+  .overlay .perm { color: #6ee7a0; font-weight: 800; font-size: 21px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/world.js"></script>
+<script src="src/encounters.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
